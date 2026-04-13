@@ -1,0 +1,21 @@
+﻿@page "/"
+
+<PageTitle>Home - EMS Portal</PageTitle>
+
+<div class="ems-home">
+    <div class="ems-hero-card">
+        <div class="ems-hero-icon">👤</div>
+        <h1 class="ems-hero-title" style="color: rgba(255,255,255,0.88);">Employee Management System</h1>
+        <p class="ems-hero-sub">Manage your workforce — add, update, and track employee records in one place.</p>
+        <div class="ems-hero-actions">
+            <AuthorizeView>
+                <Authorized>
+                    <a href="/employees" class="btn btn-primary ems-btn-main">View Employees</a>
+                </Authorized>
+                <NotAuthorized>
+                    <a href="/Account/Login" class="btn btn-primary ems-btn-main">Login to Continue</a>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
+    </div>
+</div>
