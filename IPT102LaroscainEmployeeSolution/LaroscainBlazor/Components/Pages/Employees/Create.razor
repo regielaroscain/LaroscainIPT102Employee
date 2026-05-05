@@ -1,0 +1,61 @@
+@page "/employees/create"
+@rendermode InteractiveServer
+@using Domain.Models
+@using Domain.Commands
+@inject ICreateCommand CreateEmployee
+@inject NavigationManager Nav
+
+<PageTitle>Add Employee</PageTitle>
+
+<div class="ems-form-wrap">
+    <div class="ems-form-card">
+        <div class="ems-form-header">
+            <span class="ems-form-icon">➕</span>
+            <div>
+                <h4 class="mb-0">Add Employee</h4>
+                <small class="text-muted">Fill in the details below</small>
+            </div>
+        </div>
+
+        <EditForm Model="employee" OnValidSubmit="HandleSubmit" FormName="create-employee">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger small" />
+
+            <div class="mb-3">
+                <label class="form-label ems-label">First Name</label>
+                <InputText class="form-control" @bind-Value="employee.FirstName" placeholder="e.g. Juan" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label ems-label">Last Name</label>
+                <InputText class="form-control" @bind-Value="employee.LastName" placeholder="e.g. Dela Cruz" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label ems-label">Department</label>
+                <InputText class="form-control" @bind-Value="employee.Department" placeholder="e.g. Engineering" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label ems-label">Position</label>
+                <InputText class="form-control" @bind-Value="employee.Position" placeholder="e.g. Developer" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label ems-label">Salary</label>
+                <InputNumber class="form-control" @bind-Value="employee.Salary" placeholder="0.00" />
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">Save Employee</button>
+                <a href="/employees" class="btn btn-outline-secondary flex-fill">Cancel</a>
+            </div>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    private Employee employee = new();
+
+    private async Task HandleSubmit()
+    {
+        await CreateEmployee.ExecuteAsync(employee);
+        Nav.NavigateTo("/employees");
+    }
+}
